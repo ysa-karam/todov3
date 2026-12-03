@@ -1,1168 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>progect one</title>
+  </head>
+  <style>
+    .loadcul {
+      background-color: aqua;
+      width: 80%;
+      margin-left: 150px;
+      margin-right: auto;
+      padding: 10px;
+      border: solid inherit 3px;
+      border-radius: 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 70px;
+    }
+    input,
+    label {
+      margin: 10px;
+      font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    }
+    input {
+      padding: 10px;
+      background-color: beige;
+      background-color: rgb(170, 207, 228);
+      color: blue;
+    }
+    input:focus {
+      transform: scale(1.1);
+    }
+    label {
+      font-size: 19px;
+      color: black;
+    }
+    button {
+      background-color: rgb(54, 12, 245);
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 10% 15%;
+      color: aliceblue;
 
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F9F7F7">
-<title>ToDo List v3.0</title>
+      transition: all 0.4s ease-in-out;
+    }
+    button:hover {
+      background-color: green;
+      color: aliceblue;
+      font-size: 17px;
+      padding: 11px;
+      border-radius: 15% 10%;
+      /* transform: translateY(-5px) scale(1.1); */
+      animation-name: move;
+      animation-duration: 2s;
+    }
+    @keyframes move {
+      from {
+        transform: translateX(0);
+      }
 
-<style>
-/* =========================
-   1. Theme Variables
-========================= */
-
-:root {
-    --bg: #F9F7F7;
-    --surface: #DBE2EF;
-    --card: #FFFFFF;
-    --text: #112D4E;
-    --muted: #64748B;
-    --primary: #3F72AF;
-    --border: #C5D1E0;
-    --danger: #D9534F;
-    --success: #198754;
-    --shadow: 0 4px 15px rgba(0,0,0,.05);
-}
-
-[data-theme="dark"] {
-    --bg: #111827;
-    --surface: #1F2937;
-    --card: #273449;
-    --text: #F1F5F9;
-    --muted: #AAB7C7;
-    --primary: #60A5FA;
-    --border: #3C4B60;
-    --danger: #F87171;
-    --success: #4ADE80;
-    --shadow: 0 4px 15px rgba(0,0,0,.2);
-}
-
-/* =========================
-   2. Global
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    width: min(92%, 900px);
-    margin: 35px auto;
-    min-height: 100vh;
-    transition: background .25s, color .25s;
-}
-
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    transition: .2s;
-}
-
-button:hover {
-    opacity: .85;
-}
-
-/* =========================
-   3. Header
-========================= */
-
-header {
-    background: var(--surface);
-    padding: 20px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-header h1 {
-    font-size: 1.5rem;
-}
-
-#todayDate {
-    color: var(--muted);
-    margin-top: 7px;
-    font-size: .85rem;
-}
-
-.settings {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.setting-btn {
-    background: var(--card);
-    color: var(--text);
-    padding: 10px 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-/* =========================
-   4. Dashboard
-========================= */
-
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
-.stat p {
-    color: var(--muted);
-    margin-bottom: 10px;
-    font-size: .9rem;
-}
-
-.stat h2 {
-    font-size: 1.8rem;
-}
-
-/* =========================
-   5. Main
-========================= */
-
-main {
-    background: var(--surface);
-    padding: 20px;
-    border-radius: 14px;
-}
-
-.section-title {
-    margin-bottom: 18px;
-}
-
-/* =========================
-   6. Inputs
-========================= */
-
-.add-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-input[type="text"], input[type="search"] {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    outline: none;
-    border-radius: 8px;
-    padding: 13px;
-    width: 100%;
-    min-width: 0;
-}
-
-input:focus {
-    border-color: var(--primary);
-}
-
-input::placeholder {
-    color: var(--muted);
-}
-
-#add {
-    background: var(--primary);
-    color: white;
-    padding: 10px 23px;
-    border-radius: 8px;
-    font-size: 1.3rem;
-}
-
-#search {
-    margin-bottom: 15px;
-}
-
-/* =========================
-   7. Filters
-========================= */
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.filter-btn {
-    padding: 9px 15px;
-    border-radius: 7px;
-    background: var(--card);
-    color: var(--text);
-}
-
-.filter-btn.active {
-    background: var(--primary);
-    color: white;
-}
-
-/* =========================
-   8. Tasks
-========================= */
-
-#ls {
-    list-style: none;
-}
-
-.task {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: var(--shadow);
-}
-
-.task-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    flex: 1;
-}
-
-.che {
-    width: 19px;
-    height: 19px;
-    accent-color: var(--primary);
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.task-content {
-    min-width: 0;
-}
-
-.task-content h3 {
-    font-size: 1rem;
-    overflow-wrap: anywhere;
-}
-
-.task-date {
-    color: var(--muted);
-    font-size: .75rem;
-    margin-top: 6px;
-}
-
-.task.done h3 {
-    text-decoration: line-through;
-    opacity: .5;
-}
-
-.task-actions {
-    display: flex;
-    gap: 7px;
-}
-
-.edit-btn, .delete-btn {
-    color: white;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: .8rem;
-}
-
-.edit-btn {
-    background: var(--primary);
-}
-
-.delete-btn {
-    background: var(--danger);
-}
-
-/* =========================
-   9. Footer
-========================= */
-
-.empty {
-    text-align: center;
-    padding: 30px 10px;
-    color: var(--muted);
-}
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-#remaining {
-    color: var(--muted);
-    font-size: .9rem;
-}
-
-#clear {
-    background: var(--danger);
-    color: white;
-    padding: 10px 15px;
-    border-radius: 7px;
-}
-
-/* =========================
-   10. RTL Support
-========================= */
-
-[dir="rtl"] body {
-    font-family: Tahoma, Arial, sans-serif;
-}
-
-[dir="rtl"] .task-content,
-[dir="rtl"] .stat {
-    text-align: right;
-}
-
-[dir="rtl"] input {
-    text-align: start;
-}
-
-/* =========================
-   11. Responsive
-========================= */
-
-@media(max-width: 600px) {
-    body {
-        width: 95%;
-        margin: 15px auto;
+      to {
+        transform: translateX(2px);
+      }
     }
 
-    header {
-        padding: 14px;
-    }
+.loadco {
+  display: flex;
+  width: 50%;
+  height: 300px;
+  background-color: rgb(45, 188, 245);
+  margin: 30px auto;
 
-    header h1 {
-        font-size: 1.05rem;
-    }
-
-    .settings {
-        gap: 5px;
-    }
-
-    .setting-btn {
-        padding: 8px;
-        font-size: .8rem;
-    }
-
-    .dashboard {
-        gap: 7px;
-    }
-
-    .stat {
-        padding: 12px 8px;
-    }
-
-    .stat p {
-        font-size: .75rem;
-    }
-
-    .stat h2 {
-        font-size: 1.3rem;
-    }
-
-    main {
-        padding: 13px;
-    }
-
-    .task {
-        padding: 12px 8px;
-    }
-
-    .task-actions {
-        flex-direction: column;
-    }
-
-    .edit-btn, .delete-btn {
-        padding: 7px;
-    }
+  align-items: center;
+  justify-content: center;
 }
 
-@media(max-width: 360px) {
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.loadco span {
+  background-color: blue;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 5px;
 
-    .dashboard {
-        grid-template-columns: 1fr;
-    }
+  animation: opa 1s infinite ease-in-out alternate;
 }
 
-</style>
-</head>
+.loadco span:nth-child(2) {
+  animation-delay: 0.2s;
+}
 
-<body>
+.loadco span:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
-<header>
-    <div>
-        <h1 data-i18n="title">ToDo List</h1>
-        <p id="todayDate"></p>
+@keyframes opa {
+  from {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-20px);
+  }
+}
+
+  </style>
+  <body>
+    <div class="loadcul">
+      <label>طول</label>
+      <input id="tall" type="number" placeholder="tall" />
+
+      <label>الوزن</label>
+
+      <input id="weight" type="number" placeholder="weight" />
+
+      <button onclick="getvalue()">نتيجه</button>
+      <h2 id="numr"></h2>
+      <h2 id="result"></h2>
     </div>
 
-    <div class="settings">
-        <button class="setting-btn" id="langBtn">عربي</button>
-        <button class="setting-btn" id="themeBtn">🌙</button>
+    <div class="loadco">
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
-</header>
+  </body>
+  <script> 
+    
+function getvalue(){
+let tall = document.getElementById("tall");
+let talv = tall.value;
+let weight = document.getElementById("weight");
+let wei = weight.value;
+let tal2 = (talv/100)**2 ;
+console.log(tal2)
+let mb = wei/tal2 ;
 
-<section class="dashboard">
-
-    <div class="stat">
-        <p data-i18n="total">Total Tasks</p>
-        <h2 id="total">0</h2>
-    </div>
-
-    <div class="stat">
-        <p data-i18n="completed">Completed</p>
-        <h2 id="completed">0</h2>
-    </div>
-
-    <div class="stat">
-        <p data-i18n="pending">Remaining</p>
-        <h2 id="pending">0</h2>
-    </div>
-
-</section>
-
-<main>
-
-    <h2 class="section-title" data-i18n="myTasks">
-        My Tasks
-    </h2>
-
-    <div class="add-container">
-
-        <input
-            type="text"
-            id="todo"
-            data-placeholder="addPlaceholder"
-            placeholder="What do you need to do?"
-            maxlength="150"
-        >
-
-        <button id="add">+</button>
-
-    </div>
-
-    <input
-        type="search"
-        id="search"
-        data-placeholder="searchPlaceholder"
-        placeholder="Search tasks..."
-    >
-
-    <div class="filters">
-
-        <button class="filter-btn active" data-filter="all"
-            data-i18n="all">All</button>
-
-        <button class="filter-btn" data-filter="pending"
-            data-i18n="pendingFilter">Pending</button>
-
-        <button class="filter-btn" data-filter="completed"
-            data-i18n="completedFilter">Completed</button>
-
-    </div>
-
-    <ul id="ls"></ul>
-
-    <div class="footer">
-
-        <p id="remaining"></p>
-
-        <button id="clear" data-i18n="clear">
-            Clear All
-        </button>
-
-    </div>
-
-</main>
-
-<script>
-
-/* =========================
-   1. Translations
-========================= */
-
-const translations = {
-
-    en: {
-        title: "ToDo List v3.0",
-        total: "Total Tasks",
-        completed: "Completed",
-        pending: "Remaining",
-        myTasks: "My Tasks",
-        addPlaceholder: "What do you need to do?",
-        searchPlaceholder: "Search tasks...",
-        all: "All",
-        pendingFilter: "Pending",
-        completedFilter: "Completed",
-        clear: "Clear All",
-        edit: "Edit",
-        delete: "Delete",
-        empty: "No tasks yet. Add your first task!",
-        noResults: "No matching tasks found.",
-        writeTask: "Please write a task!",
-        editTask: "Edit your task:",
-        emptyTask: "Task cannot be empty!",
-        deleteConfirm: "Are you sure you want to delete this task?",
-        clearConfirm: "Delete all tasks?",
-        remaining: "tasks remaining",
-        created: "Created:",
-        unknown: "Unknown",
-        saveError: "Unable to save tasks!",
-        dateLocale: "en-US"
-    },
-
-    ar: {
-        title: "قائمة مهامي",
-        total: "كل المهام",
-        completed: "المكتملة",
-        pending: "المتبقية",
-        myTasks: "مهامي",
-        addPlaceholder: "ماذا تريد أن تفعل؟",
-        searchPlaceholder: "ابحث عن مهمة...",
-        all: "الكل",
-        pendingFilter: "المتبقية",
-        completedFilter: "المكتملة",
-        clear: "حذف الكل",
-        edit: "تعديل",
-        delete: "حذف",
-        empty: "لا توجد مهام حتى الآن. أضف أول مهمة!",
-        noResults: "لا توجد نتائج مطابقة.",
-        writeTask: "من فضلك اكتب المهمة!",
-        editTask: "تعديل المهمة:",
-        emptyTask: "لا يمكن ترك المهمة فارغة!",
-        deleteConfirm: "هل أنت متأكد من حذف هذه المهمة؟",
-        clearConfirm: "هل تريد حذف جميع المهام؟",
-        remaining: "مهام متبقية",
-        created: "تاريخ الإضافة:",
-        unknown: "غير معروف",
-        saveError: "تعذر حفظ المهام!",
-        dateLocale: "ar-EG"
-    }
-
-};
-
-
-/* =========================
-   2. Elements
-========================= */
-
-const input = document.getElementById("todo");
-const addButton = document.getElementById("add");
-const searchInput = document.getElementById("search");
-const list = document.getElementById("ls");
-const clearButton = document.getElementById("clear");
-
-const totalElement = document.getElementById("total");
-const completedElement = document.getElementById("completed");
-const pendingElement = document.getElementById("pending");
-const remainingElement = document.getElementById("remaining");
-
-const langButton = document.getElementById("langBtn");
-const themeButton = document.getElementById("themeBtn");
-const todayDate = document.getElementById("todayDate");
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-
-/* =========================
-   3. Application State
-========================= */
-
-let tasks = [];
-let currentFilter = "all";
-
-let currentLanguage =
-    localStorage.getItem("language") || "en";
-
-let currentTheme =
-    localStorage.getItem("theme") || "light";
-
-
-/* =========================
-   4. Translation Helper
-========================= */
-
-function t(key) {
-
-    return translations[currentLanguage][key];
-
+if(mb < 18 ){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML="نحافه"; 
 }
-
-
-/* =========================
-   5. Load Tasks
-========================= */
-
-function loadTasks() {
-
-    try {
-
-        const saved = JSON.parse(
-            localStorage.getItem("tasks")
-        );
-
-        tasks = Array.isArray(saved) ? saved.filter(task =>
-            task &&
-            typeof task.id === "string" &&
-            typeof task.text === "string" &&
-            typeof task.completed === "boolean"
-        ) : [];
-
-    } catch(error) {
-
-        console.error(error);
-        tasks = [];
-
-    }
-
-}
-
-
-/* =========================
-   6. Save Tasks
-========================= */
-
-function saveTasks() {
-
-    try {
-
-        localStorage.setItem(
-            "tasks",
-            JSON.stringify(tasks)
-        );
-
-    } catch(error) {
-
-        console.error(error);
-        alert(t("saveError"));
-
-    }
-
-}
-
-
-/* =========================
-   7. Theme System
-========================= */
-
-function applyTheme() {
-
-    document.documentElement.setAttribute(
-        "data-theme",
-        currentTheme
-    );
-
-    themeButton.textContent =
-        currentTheme === "dark" ? "☀️" : "🌙";
-
-    localStorage.setItem("theme", currentTheme);
-
-}
-
-themeButton.addEventListener("click", function() {
-
-    currentTheme =
-        currentTheme === "dark" ? "light" : "dark";
-
-    applyTheme();
-
-});
-
-
-/* =========================
-   8. Language System
-========================= */
-
-function applyLanguage() {
-
-    const isArabic = currentLanguage === "ar";
-
-    document.documentElement.lang = currentLanguage;
-
-    document.documentElement.dir =
-        isArabic ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(
-        function(element) {
-
-            const key = element.dataset.i18n;
-
-            element.textContent = t(key);
-
-        }
-    );
-
-    document.querySelectorAll("[data-placeholder]").forEach(
-        function(element) {
-
-            const key = element.dataset.placeholder;
-
-            element.placeholder = t(key);
-
-        }
-    );
-
-    langButton.textContent =
-        isArabic ? "English" : "عربي";
-
-    localStorage.setItem("language", currentLanguage);
-
-    showDate();
-    updateFilterButtons();
-    renderTasks();
-
-}
-
-langButton.addEventListener("click", function() {
-
-    currentLanguage =
-        currentLanguage === "en" ? "ar" : "en";
-
-    applyLanguage();
-
-});
-
-
-/* =========================
-   9. Date
-========================= */
-
-function showDate() {
-
-    const date = new Date();
-
-    todayDate.textContent =
-        date.toLocaleDateString(t("dateLocale"), {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-
-}
-
-
-/* =========================
-   10. Generate ID
-========================= */
-
-function generateId() {
-
-    return crypto.randomUUID
-        ? crypto.randomUUID()
-        : Date.now().toString() +
-          Math.random().toString(36).slice(2);
-
-}
-
-
-/* =========================
-   11. Add Task
-========================= */
-
-function addTask() {
-
-    const text = input.value.trim();
-
-    if (!text) {
-
-        alert(t("writeTask"));
-        return;
-
-    }
-
-    tasks.push({
-
-        id: generateId(),
-        text: text,
-        completed: false,
-        createdAt: new Date().toISOString()
-
-    });
-
-    saveTasks();
-
-    input.value = "";
-    input.focus();
-
-    renderTasks();
-
-}
-
-
-/* =========================
-   12. Delete Task
-========================= */
-
-function deleteTask(id) {
-
-    if (!confirm(t("deleteConfirm"))) return;
-
-    tasks = tasks.filter(task => task.id !== id);
-
-    saveTasks();
-    renderTasks();
-
-}
-
-
-/* =========================
-   13. Edit Task
-========================= */
-
-function editTask(id) {
-
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) return;
-
-    const newText = prompt(t("editTask"), task.text);
-
-    if (newText === null) return;
-
-    if (!newText.trim()) {
-
-        alert(t("emptyTask"));
-        return;
-
-    }
-
-    task.text = newText.trim();
-
-    saveTasks();
-    renderTasks();
-
-}
-
-
-/* =========================
-   14. Toggle Task
-========================= */
-
-function toggleTask(id, checked) {
-
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) return;
-
-    task.completed = checked;
-
-    saveTasks();
-    renderTasks();
-
-}
-
-
-/* =========================
-   15. Clear All
-========================= */
-
-function clearTasks() {
-
-    if (tasks.length === 0) return;
-
-    if (!confirm(t("clearConfirm"))) return;
-
-    tasks = [];
-
-    saveTasks();
-    renderTasks();
-
-}
-
-
-/* =========================
-   16. Dashboard
-========================= */
-
-function updateDashboard() {
-
-    const total = tasks.length;
-
-    const completed = tasks.filter(
-        task => task.completed
-    ).length;
-
-    const pending = total - completed;
-
-    totalElement.textContent = total;
-    completedElement.textContent = completed;
-    pendingElement.textContent = pending;
-
-    remainingElement.textContent =
-        pending + " " + t("remaining");
-
-}
-
-
-/* =========================
-   17. Filters
-========================= */
-
-function getFilteredTasks() {
-
-    const search = searchInput.value
-        .trim()
-        .toLocaleLowerCase(
-            currentLanguage === "ar" ? "ar" : "en"
-        );
-
-    return tasks.filter(function(task) {
-
-        const matchesSearch =
-            task.text.toLocaleLowerCase(
-                currentLanguage === "ar" ? "ar" : "en"
-            ).includes(search);
-
-        const matchesFilter =
-            currentFilter === "all" ||
-            (currentFilter === "completed" && task.completed) ||
-            (currentFilter === "pending" && !task.completed);
-
-        return matchesSearch && matchesFilter;
-
-    });
-
-}
-
-
-function updateFilterButtons() {
-
-    filterButtons.forEach(function(button) {
-
-        button.classList.toggle(
-            "active",
-            button.dataset.filter === currentFilter
-        );
-
-    });
-
-}
-
-
-/* =========================
-   18. Create Task Element
-========================= */
-
-function createTaskElement(task) {
-
-    const li = document.createElement("li");
-
-    li.className = "task";
-    li.dataset.id = task.id;
-
-    if (task.completed) {
-        li.classList.add("done");
-    }
-
-    const info = document.createElement("div");
-    info.className = "task-info";
-
-    const checkbox = document.createElement("input");
-
-    checkbox.type = "checkbox";
-    checkbox.checked = task.completed;
-    checkbox.className = "che";
-    checkbox.dataset.action = "toggle";
-
-    const content = document.createElement("div");
-    content.className = "task-content";
-
-    const title = document.createElement("h3");
-    title.textContent = task.text;
-
-    const date = document.createElement("p");
-    date.className = "task-date";
-
-    const createdDate = new Date(task.createdAt);
-
-    const formattedDate = isNaN(createdDate.getTime())
-        ? t("unknown")
-        : createdDate.toLocaleDateString(t("dateLocale"));
-
-    date.textContent = t("created") + " " + formattedDate;
-
-    content.append(title, date);
-    info.append(checkbox, content);
-
-    const actions = document.createElement("div");
-    actions.className = "task-actions";
-
-    const editButton = document.createElement("button");
-
-    editButton.textContent = t("edit");
-    editButton.className = "edit-btn";
-    editButton.dataset.action = "edit";
-
-    const deleteButton = document.createElement("button");
-
-    deleteButton.textContent = t("delete");
-    deleteButton.className = "delete-btn";
-    deleteButton.dataset.action = "delete";
-
-    actions.append(editButton, deleteButton);
-
-    li.append(info, actions);
-
-    return li;
-
-}
-
-
-/* =========================
-   19. Render Tasks
-========================= */
-
-function renderTasks() {
-
-    list.innerHTML = "";
-
-    const filteredTasks = getFilteredTasks();
-
-    if (filteredTasks.length === 0) {
-
-        const empty = document.createElement("li");
-
-        empty.className = "empty";
-
-        empty.textContent = tasks.length === 0
-            ? t("empty")
-            : t("noResults");
-
-        list.appendChild(empty);
-
-    } else {
-
-        filteredTasks.forEach(function(task) {
-
-            list.appendChild(createTaskElement(task));
-
-        });
-
-    }
-
-    updateDashboard();
-
-}
-
-
-/* =========================
-   20. Event Listeners
-========================= */
-
-addButton.addEventListener("click", addTask);
-
-input.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-        addTask();
-    }
-
-});
-
-searchInput.addEventListener("input", renderTasks);
-
-clearButton.addEventListener("click", clearTasks);
-
-filterButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        currentFilter = button.dataset.filter;
-
-        updateFilterButtons();
-        renderTasks();
-
-    });
-
-});
-
-
-/* Event Delegation */
-
-list.addEventListener("click", function(event) {
-
-    const button = event.target.closest(
-        "button[data-action]"
-    );
-
-    if (!button) return;
-
-    const taskElement = button.closest(".task");
-
-    if (!taskElement) return;
-
-    const id = taskElement.dataset.id;
-
-    if (button.dataset.action === "edit") {
-        editTask(id);
-    }
-
-    if (button.dataset.action === "delete") {
-        deleteTask(id);
-    }
-
-});
-
-
-list.addEventListener("change", function(event) {
-
-    if (event.target.dataset.action !== "toggle") {
-        return;
-    }
-
-    const taskElement = event.target.closest(".task");
-
-    if (!taskElement) return;
-
-    toggleTask(
-        taskElement.dataset.id,
-        event.target.checked
-    );
-
-});
-
-
-/* =========================
-   21. Start App
-========================= */
-
-loadTasks();
-
-applyTheme();
-
-applyLanguage();
-
-</script>
-
-</body>
+else if(mb == 18 || mb <=24.9){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML="وزن مثالي";
+}else if(mb == 25 || mb <= 29.9){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML="وزن زائد ";
+}else if(mb == 30 || mb <= 34.9){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML=" سمنه درجه اولي  ";
+}else if(mb == 35 || mb <= 39.9){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML=" سمنه درجه تانيه ";
+}else if(mb >= 40){
+  document.getElementById("numr").innerHTML=mb;
+  document.getElementById("result").innerHTML=" سمنه خطيره ";
+}else{
+  document.getElementById("result").innerHTML=" تاكد من صحه الارقام ";
+}}
+  </script>
 </html>
